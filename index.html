@@ -151,77 +151,87 @@
          */
         const PAYMENT_URL = "https://your-payment-link.com";
 
+        /**
+         * Local folder structure for GitHub Pages:
+         * images/
+         *   ├── mumbai/     (1.jpg ... 6.jpg)
+         *   ├── pune/       (1.jpg ... 6.jpg)
+         *   ├── bengaluru/  (1.jpg ... 6.jpg)
+         *   ├── delhi/      (1.jpg ... 6.jpg)
+         *   ├── kolkata/    (1.jpg ... 6.jpg)
+         *   └── hyderabad/  (1.jpg ... 6.jpg)
+         */
         const CITIES = [
             {
                 id: "mumbai",
                 name: "Mumbai",
                 images: [
-                    { title: "Marine Drive Sunset Fest", img: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80" },
-                    { title: "BKC Grand Convention", img: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Colaba Art District", img: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Bandra Bay Amphitheatre", img: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Lower Parel Live Club", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Worli Seafront Pavilion", img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" }
+                    { title: "Marine Drive Sunset Fest", img: "images/mumbai/1.jpg" },
+                    { title: "BKC Grand Convention", img: "images/mumbai/2.jpg" },
+                    { title: "Colaba Art District", img: "images/mumbai/3.jpg" },
+                    { title: "Bandra Bay Amphitheatre", img: "images/mumbai/4.jpg" },
+                    { title: "Lower Parel Live Club", img: "images/mumbai/5.jpg" },
+                    { title: "Worli Seafront Pavilion", img: "images/mumbai/6.jpg" }
                 ]
             },
             {
                 id: "pune",
                 name: "Pune",
                 images: [
-                    { title: "Koregaon Park Courtyard", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Hinjewadi Tech Arena", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Baner Rooftop Lounge", img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Viman Nagar Cultural Hall", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Shivajinagar Expo Center", img: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Kalyani Nagar Live Stage", img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80" }
+                    { title: "Koregaon Park Courtyard", img: "images/pune/1.jpg" },
+                    { title: "Hinjewadi Tech Arena", img: "images/pune/2.jpg" },
+                    { title: "Baner Rooftop Lounge", img: "images/pune/3.jpg" },
+                    { title: "Viman Nagar Cultural Hall", img: "images/pune/4.jpg" },
+                    { title: "Shivajinagar Expo Center", img: "images/pune/5.jpg" },
+                    { title: "Kalyani Nagar Live Stage", img: "images/pune/6.jpg" }
                 ]
             },
             {
                 id: "bengaluru",
                 name: "Bengaluru",
                 images: [
-                    { title: "Indiranagar Indie Fest", img: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Whitefield Tech Summit", img: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Koramangala Loft Sessions", img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Palace Grounds Mega Stage", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" },
-                    { title: "MG Road Terrace Club", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Hebbal Lakefront Arena", img: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80" }
+                    { title: "Indiranagar Indie Fest", img: "images/bengaluru/1.jpg" },
+                    { title: "Whitefield Tech Summit", img: "images/bengaluru/2.jpg" },
+                    { title: "Koramangala Loft Sessions", img: "images/bengaluru/3.jpg" },
+                    { title: "Palace Grounds Mega Stage", img: "images/bengaluru/4.jpg" },
+                    { title: "MG Road Terrace Club", img: "images/bengaluru/5.jpg" },
+                    { title: "Hebbal Lakefront Arena", img: "images/bengaluru/6.jpg" }
                 ]
             },
             {
                 id: "delhi",
                 name: "Delhi",
                 images: [
-                    { title: "Connaught Central Stage", img: "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Hauz Khas Courtyard", img: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Pragati Grand Expo", img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Aerocity Rooftop Gala", img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Lodhi Garden Acoustic", img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Saket Arena Premier", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" }
+                    { title: "Connaught Central Stage", img: "images/delhi/1.jpg" },
+                    { title: "Hauz Khas Courtyard", img: "images/delhi/2.jpg" },
+                    { title: "Pragati Grand Expo", img: "images/delhi/3.jpg" },
+                    { title: "Aerocity Rooftop Gala", img: "images/delhi/4.jpg" },
+                    { title: "Lodhi Garden Acoustic", img: "images/delhi/5.jpg" },
+                    { title: "Saket Arena Premier", img: "images/delhi/6.jpg" }
                 ]
             },
             {
                 id: "kolkata",
                 name: "Kolkata",
                 images: [
-                    { title: "Park Street Cultural Eve", img: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Salt Lake Dome Arena", img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" },
-                    { title: "New Town Convention Plaza", img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Maidan Open-Air Stage", img: "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Prinsep Ghat Sunset Gala", img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Ballygunge Art Pavilion", img: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=80" }
+                    { title: "Park Street Cultural Eve", img: "images/kolkata/1.jpg" },
+                    { title: "Salt Lake Dome Arena", img: "images/kolkata/2.jpg" },
+                    { title: "New Town Convention Plaza", img: "images/kolkata/3.jpg" },
+                    { title: "Maidan Open-Air Stage", img: "images/kolkata/4.jpg" },
+                    { title: "Prinsep Ghat Sunset Gala", img: "images/kolkata/5.jpg" },
+                    { title: "Ballygunge Art Pavilion", img: "images/kolkata/6.jpg" }
                 ]
             },
             {
                 id: "hyderabad",
                 name: "Hyderabad",
                 images: [
-                    { title: "HITEC City Grand Hall", img: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Gachibowli Stadium Night", img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Jubilee Hills Jazz Lawn", img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Hussain Sagar Waterfront", img: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Banjara Heritage Courtyard", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" },
-                    { title: "Kondapur Innovation Arena", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" }
+                    { title: "HITEC City Grand Hall", img: "images/hyderabad/1.jpg" },
+                    { title: "Gachibowli Stadium Night", img: "images/hyderabad/2.jpg" },
+                    { title: "Jubilee Hills Jazz Lawn", img: "images/hyderabad/3.jpg" },
+                    { title: "Hussain Sagar Waterfront", img: "images/hyderabad/4.jpg" },
+                    { title: "Banjara Heritage Courtyard", img: "images/hyderabad/5.jpg" },
+                    { title: "Kondapur Innovation Arena", img: "images/hyderabad/6.jpg" }
                 ]
             }
         ];
