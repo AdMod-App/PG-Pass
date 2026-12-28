@@ -40,14 +40,15 @@
                 </div>
                 <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">PG <span class="text-indigo-400">Pass</span></span>
             </a>
-
-            <!-- Top-Right Buy Your Pass Now Button -->
-            <button
-                type="button"
-                onclick="openSubscriptionModal()"
-                class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap">
+            <!-- Top-Right Buy Your Pass Now Link -->
+            <a
+                id="header-buy-btn"
+                href="https://payments.cashfree.com/links"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all whitespace-nowrap">
                 Buy Your Pass Now
-            </button>
+            </a>
         </div>
     </header>
 
@@ -95,103 +96,14 @@
         </div>
     </div>
 
-    <!-- Cashfree Subscription Checkout Modal -->
-    <div id="subscription-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeSubscriptionModal(event)">
-        <div class="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
-            <!-- Modal Header -->
-            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-                <div>
-                    <h2 class="text-lg font-bold text-white">Activate PG Pass Subscription</h2>
-                    <p class="text-xs text-slate-400 mt-0.5">Secured by Cashfree Payments &bull; UPI AutoPay / Cards / eNACH</p>
-                </div>
-                <button
-                    type="button"
-                    onclick="closeSubscriptionModal()"
-                    class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
-                    aria-label="Close modal">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Modal Form -->
-            <form id="subscription-form" onsubmit="handleSubscriptionSubmit(event)" class="p-5 space-y-4">
-                <div>
-                    <label for="sub-city" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Selected City</label>
-                    <select
-                        id="sub-city"
-                        name="city"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                        <option value="Mumbai">Mumbai</option>
-                        <option value="Pune">Pune</option>
-                        <option value="Bengaluru">Bengaluru</option>
-                        <option value="Delhi">Delhi</option>
-                        <option value="Kolkata">Kolkata</option>
-                        <option value="Hyderabad">Hyderabad</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="sub-name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Full Name</label>
-                    <input
-                        id="sub-name"
-                        type="text"
-                        required
-                        placeholder="e.g. Rahul Sharma"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                </div>
-                <div>
-                    <label for="sub-email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Email Address</label>
-                    <input
-                        id="sub-email"
-                        type="email"
-                        required
-                        placeholder="you@example.com"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                </div>
-                <div>
-                    <label for="sub-phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Mobile Number</label>
-                    <input
-                        id="sub-phone"
-                        type="tel"
-                        required
-                        pattern="[0-9]{10}"
-                        maxlength="10"
-                        placeholder="10-digit mobile number"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                </div>
-
-                <div id="subscription-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border"></div>
-
-                <button
-                    id="subscription-submit-btn"
-                    type="submit"
-                    class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
-                    Proceed to Cashfree Checkout
-                </button>
-                <p class="text-[11px] text-center text-slate-400">
-                    By continuing, you agree to our
-                    <a href="#terms" onclick="closeSubscriptionModal()" class="text-indigo-400 hover:underline">Terms</a>,
-                    <a href="#privacy" onclick="closeSubscriptionModal()" class="text-indigo-400 hover:underline">Privacy Policy</a> &amp;
-                    <a href="#cancellation" onclick="closeSubscriptionModal()" class="text-indigo-400 hover:underline">UPI AutoPay Mandate Policy</a>.
-                </p>
-            </form>
-        </div>
-    </div>
-
     <script>
         /*
          * =========================================================================
-         * 1. CASHFREE SUBSCRIPTION CONFIGURATION
-         * Replace these values with your real Cashfree credentials/URLs.
+         * 1. PAYMENT LINK CONFIGURATION
+         * Replace this URL with your real Cashfree subscription/payment link.
          * =========================================================================
          */
-        const CASHFREE_CONFIG = {
-            mode: "sandbox", // Change to "production" when going live
-            planId: "pg_pass_monthly_plan",
-            backendCreateUrl: "", // Optional: Your server endpoint returning { subscription_session_id }
-            hostedSubscriptionUrl: "https://payments.cashfree.com/links" // Fallback hosted link for GitHub Pages
-        };
+        const PAYMENT_URL = "https://payments.cashfree.com/links";
 
         /*
          * =========================================================================
@@ -460,15 +372,16 @@
                             Choose any of our 6 popular city categories below to explore 6 curated venue photos and activate your PG Pass subscription.
                         </p>
                         <div class="pt-1">
-                            <button
-                                type="button"
-                                onclick="openSubscriptionModal()"
-                                class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
+                            <a
+                                href="${PAYMENT_URL}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all">
                                 <span>Buy Your Pass Now</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                                 </svg>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
@@ -489,12 +402,12 @@
                                 </div>
                                 <div class="p-5 flex-1 flex flex-col justify-between gap-3">
                                     <div>
-                                        <h2 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">${city.name}</h2>
+                                        <h2 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">${city.name} PG Pass</h2>
                                         <p class="text-xs sm:text-sm text-slate-400 mt-1">${city.tagline}</p>
                                     </div>
-                                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 group-hover:translate-x-1 transition-transform">
-                                        <span>Explore ${city.name}</span>
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 group-hover:text-indigo-300">
+                                        <span>View 6 Venue Photos</span>
+                                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
                                         </svg>
                                     </div>
@@ -561,18 +474,18 @@
                             </div>
                         `).join("")}
                     </div>
-
-                    <!-- Single Bottom Buy Your Pass Now Button -->
+                    <!-- Single Bottom Buy Your Pass Now Link -->
                     <div class="pt-4 text-center">
-                        <button
-                            type="button"
-                            onclick="openSubscriptionModal('${city.name}')"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
+                        <a
+                            href="${PAYMENT_URL}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all">
                             <span>Buy Your Pass Now</span>
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                             </svg>
-                        </button>
+                        </a>
                     </div>
                 </section>
             `;
@@ -623,75 +536,6 @@
             document.getElementById("lightbox-modal").classList.add("hidden");
         }
 
-        function openSubscriptionModal(defaultCity) {
-            const modal = document.getElementById("subscription-modal");
-            const statusEl = document.getElementById("subscription-status");
-            const citySelect = document.getElementById("sub-city");
-            if (defaultCity && citySelect) {
-                citySelect.value = defaultCity;
-            }
-            statusEl.classList.add("hidden");
-            modal.classList.remove("hidden");
-        }
-
-        function closeSubscriptionModal() {
-            document.getElementById("subscription-modal").classList.add("hidden");
-        }
-
-        async function handleSubscriptionSubmit(event) {
-            event.preventDefault();
-            const statusEl = document.getElementById("subscription-status");
-            const submitBtn = document.getElementById("subscription-submit-btn");
-            const name = document.getElementById("sub-name").value.trim();
-            const email = document.getElementById("sub-email").value.trim();
-            const phone = document.getElementById("sub-phone").value.trim();
-            const city = document.getElementById("sub-city").value;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Connecting to Cashfree...";
-            statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-indigo-500/15 border-indigo-500/40 text-indigo-200";
-            statusEl.textContent = "Preparing your Cashfree subscription session...";
-            statusEl.classList.remove("hidden");
-
-            try {
-                if (CASHFREE_CONFIG.backendCreateUrl) {
-                    const res = await fetch(CASHFREE_CONFIG.backendCreateUrl, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            plan_id: CASHFREE_CONFIG.planId,
-                            customer_name: name,
-                            customer_email: email,
-                            customer_phone: phone,
-                            city: city
-                        })
-                    });
-                    const data = await res.json();
-                    if (data && data.subscription_session_id && typeof Cashfree !== "undefined") {
-                        const cashfree = Cashfree({ mode: CASHFREE_CONFIG.mode });
-                        await cashfree.subscriptionsCheckout({
-                            subsSessionId: data.subscription_session_id,
-                            redirectTarget: "_self"
-                        });
-                        return;
-                    }
-                    throw new Error("Invalid session response from backend.");
-                } else {
-                    // Fallback to hosted Cashfree link on static GitHub Pages
-                    statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-emerald-500/15 border-emerald-500/40 text-emerald-200";
-                    statusEl.textContent = "Redirecting to Cashfree hosted subscription checkout...";
-                    setTimeout(() => {
-                        window.location.href = CASHFREE_CONFIG.hostedSubscriptionUrl;
-                    }, 800);
-                }
-            } catch (err) {
-                statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-rose-500/15 border-rose-500/40 text-rose-200";
-                statusEl.textContent = "Could not start Cashfree checkout. Please verify your CASHFREE_CONFIG settings.";
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Proceed to Cashfree Checkout";
-            }
-        }
-
         function handleContactSubmit(event) {
             event.preventDefault();
             const form = event.target;
@@ -705,7 +549,11 @@
         }
 
         window.addEventListener("hashchange", renderPage);
-        window.addEventListener("DOMContentLoaded", renderPage);
+        window.addEventListener("DOMContentLoaded", () => {
+            const headerBtn = document.getElementById("header-buy-btn");
+            if (headerBtn) headerBtn.href = PAYMENT_URL;
+            renderPage();
+        });
     </script>
 </body>
 </html>
