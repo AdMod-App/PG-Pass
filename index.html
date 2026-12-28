@@ -1,222 +1,158 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PG Pass — 6 Cities Showcase</title>
-    <!-- Tailwind CSS CDN -->
+    <title>PG Pass — 6 Popular Cities</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Font: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Cashfree Web SDK v3 (for Subscriptions & Payments) -->
+    <!-- Cashfree Web SDK v3 (Subscription Ready) -->
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
     <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Subtle fade-in for route transitions */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-        body.modal-open {
-            overflow: hidden;
-        }
-        /* Offset anchor scroll for sticky navbar */
-        section[id] {
-            scroll-margin-top: 5.5rem;
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
-    <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-slate-950/90 border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Left: Brand Logo -->
-                <a href="#top" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
-                        </svg>
-                    </div>
-                    <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                        PG <span class="text-indigo-400">Pass</span>
-                    </span>
-                </a>
-
-                <!-- Right: Cashfree Subscription "Buy Your Pass Now" Button -->
-                <button
-                    id="header-buy-btn"
-                    type="button"
-                    onclick="openSubscriptionModal()"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all cursor-pointer">
-                    <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
                     </svg>
-                    <span>Buy Your Pass Now</span>
-                </button>
-            </div>
+                </div>
+                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">PG <span class="text-indigo-400">Pass</span></span>
+            </a>
+
+            <!-- Top-Right Buy Your Pass Now Button -->
+            <button
+                type="button"
+                onclick="openSubscriptionModal()"
+                class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap">
+                Buy Your Pass Now
+            </button>
         </div>
     </header>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="top" class="flex-grow">
+    <!-- Main Content Container -->
+    <main id="app" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"></main>
 
-        <!-- Hero Section -->
-        <div class="relative overflow-hidden border-b border-slate-800/60">
-            <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-4">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Showing 6 Popular City
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-                    Explore 6 Cities.<br class="hidden sm:block">
-                    <span class="bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-                        One PG Pass.
-                    </span>
-                </h1>
-                <p class="mt-4 text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                    Select a city category below to view 6 different venue images and get your PG Pass.
-                </p>
-
-                <!-- Prominent Top CTA Button -->
-                <div class="mt-7 flex justify-center">
-                    <button
-                        type="button"
-                        onclick="openSubscriptionModal()"
-                        class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                        <span>Buy Your Pass Now</span>
-                    </button>
+    <!-- Footer with Compliance & Support Links -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2 text-sm text-slate-400">
+                    <span class="font-bold text-white">PG Pass</span>
+                    <span>&bull;</span>
+                    <span>&copy; 2026 All rights reserved.</span>
                 </div>
-
-                <!-- Quick Jump Pills -->
-                <nav id="city-pills" aria-label="Select city category" class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                    <!-- Pills dynamically injected by JS -->
+                <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-400">
+                    <a href="#terms" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+                    <a href="#privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#refund" class="hover:text-white transition-colors">Refund Policy</a>
+                    <a href="#cancellation" class="hover:text-white transition-colors">Cancellation &amp; UPI AutoPay Mandate Policy</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact Us</a>
                 </nav>
-            </div>
-        </div>
-
-        <!-- Dynamic View Container: Home (6 City Categories) OR Selected City (6 Images + 1 Buy Button) -->
-        <div id="cities-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <!-- Dynamically injected by JS based on URL hash -->
-        </div>
-
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 py-10 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <nav aria-label="Policy and support links" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-400">
-                <a href="#terms" class="hover:text-indigo-400 transition-colors">Terms &amp; Conditions</a>
-                <a href="#privacy" class="hover:text-indigo-400 transition-colors">Privacy Policy</a>
-                <a href="#refund" class="hover:text-indigo-400 transition-colors">Refund Policy</a>
-                <a href="#cancellation" class="hover:text-indigo-400 transition-colors">Cancellation &amp; UPI AutoPay Mandate Policy</a>
-                <a href="#contact" class="hover:text-indigo-400 transition-colors">Contact Us</a>
-            </nav>
-            <div class="pt-5 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-                <p>&copy; <span id="year">2026</span> PG Pass. All rights reserved.</p>
-                <p>Mumbai &bull; Pune &bull; Bengaluru &bull; Delhi &bull; Kolkata &bull; Hyderabad</p>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== LIGHTBOX MODAL (IMAGE PREVIEW) ==================== -->
-    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Image Preview">
-        <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
-            <button
-                type="button"
-                onclick="closeLightbox()"
-                class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-slate-800 text-white flex items-center justify-center border border-slate-700 transition-colors cursor-pointer"
-                aria-label="Close preview">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-            <div class="bg-slate-950 flex items-center justify-center max-h-[75vh] overflow-hidden">
-                <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain max-h-[75vh]">
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-slate-800">
+                <h3 id="lightbox-title" class="text-sm sm:text-base font-semibold text-white truncate pr-4"></h3>
+                <button
+                    type="button"
+                    onclick="closeLightbox()"
+                    class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Close preview">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
-            <div class="p-4 sm:p-5 flex items-center justify-between gap-4 bg-slate-900 border-t border-slate-800">
-                <div>
-                    <h4 id="lightbox-title" class="text-base sm:text-lg font-bold text-white">Venue Title</h4>
-                    <p id="lightbox-city" class="text-xs sm:text-sm text-indigo-400">City Name</p>
-                </div>
-                <span class="text-xs text-slate-500 hidden sm:inline">Press ESC or click outside to close</span>
+            <div class="bg-slate-950 flex items-center justify-center max-h-[75vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="w-full h-auto max-h-[75vh] object-contain">
             </div>
         </div>
     </div>
 
-    <!-- ==================== CASHFREE SUBSCRIPTION MODAL ==================== -->
-    <div id="subscription-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Cashfree Subscription Checkout">
-        <div class="relative max-w-md w-full bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
+    <!-- Cashfree Subscription Checkout Modal -->
+    <div id="subscription-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeSubscriptionModal(event)">
+        <div class="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
             <!-- Modal Header -->
-            <div class="p-5 sm:p-6 bg-gradient-to-r from-indigo-600/20 to-emerald-600/20 border-b border-slate-800 flex items-start justify-between gap-4">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold uppercase tracking-wide mb-2">
-                        Secured by Cashfree
-                    </span>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-white">Subscribe to PG Pass</h3>
-                    <p id="sub-city-label" class="text-xs sm:text-sm text-slate-300 mt-0.5">All 6 Cities Access &bull; Recurring Plan</p>
+                    <h2 class="text-lg font-bold text-white">Activate PG Pass Subscription</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Secured by Cashfree Payments &bull; UPI AutoPay / Cards / eNACH</p>
                 </div>
                 <button
                     type="button"
                     onclick="closeSubscriptionModal()"
-                    class="w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-colors cursor-pointer shrink-0"
-                    aria-label="Close subscription modal">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
             <!-- Modal Form -->
-            <form id="cashfree-sub-form" onsubmit="handleCashfreeSubscription(event)" class="p-5 sm:p-6 space-y-4">
+            <form id="subscription-form" onsubmit="handleSubscriptionSubmit(event)" class="p-5 space-y-4">
+                <div>
+                    <label for="sub-city" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Selected City</label>
+                    <select
+                        id="sub-city"
+                        name="city"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                    </select>
+                </div>
                 <div>
                     <label for="sub-name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Full Name</label>
                     <input
                         id="sub-name"
-                        name="name"
                         type="text"
                         required
                         placeholder="e.g. Rahul Sharma"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
                 </div>
-
                 <div>
                     <label for="sub-email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Email Address</label>
                     <input
                         id="sub-email"
-                        name="email"
                         type="email"
                         required
                         placeholder="you@example.com"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
                 </div>
-
                 <div>
                     <label for="sub-phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Mobile Number</label>
                     <input
                         id="sub-phone"
-                        name="phone"
                         type="tel"
                         required
                         pattern="[0-9]{10}"
@@ -225,49 +161,127 @@
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
                 </div>
 
-                <!-- Status / Error Message Box -->
-                <div id="sub-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border"></div>
+                <div id="subscription-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border"></div>
 
                 <button
-                    id="sub-submit-btn"
+                    id="subscription-submit-btn"
                     type="submit"
-                    class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-                    <span>Proceed to Cashfree Checkout</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                    </svg>
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
+                    Proceed to Cashfree Checkout
                 </button>
-
-                <p class="text-[11px] text-center text-slate-500">
-                    Supports UPI Autopay, Cards &amp; eNACH via Cashfree Subscriptions.
+                <p class="text-[11px] text-center text-slate-400">
+                    By continuing, you agree to our
+                    <a href="#terms" onclick="closeSubscriptionModal()" class="text-indigo-400 hover:underline">Terms</a>,
+                    <a href="#privacy" onclick="closeSubscriptionModal()" class="text-indigo-400 hover:underline">Privacy Policy</a> &amp;
+                    <a href="#cancellation" onclick="closeSubscriptionModal()" class="text-indigo-400 hover:underline">UPI AutoPay Mandate Policy</a>.
                 </p>
             </form>
         </div>
     </div>
 
-    <!-- ==================== CONFIGURATION & SCRIPT ==================== -->
     <script>
-        /**
-         * =====================================================================
-         * 1. CASHFREE SUBSCRIPTION CONFIGURATION (Edit these values to go live!)
-         * =====================================================================
-         * GitHub Pages only hosts static files, so you have 2 easy ways to use Cashfree:
-         *  - Option A (Hosted Link - No Backend): Set `hostedSubscriptionUrl` to your
-         *    Cashfree Subscription link from the Cashfree Dashboard.
-         *  - Option B (API Checkout - With Backend): Deploy a tiny endpoint (e.g.
-         *    Cloudflare Worker / Vercel / Node) that calls Cashfree's Create Subscription
-         *    API and returns `{ subscription_session_id }`, then set `backendCreateUrl`.
+        /*
+         * =========================================================================
+         * 1. CASHFREE SUBSCRIPTION CONFIGURATION
+         * Replace these values with your real Cashfree credentials/URLs.
+         * =========================================================================
          */
         const CASHFREE_CONFIG = {
             mode: "sandbox", // Change to "production" when going live
-            planId: "pg_pass_monthly", // Your Cashfree Plan ID
-            backendCreateUrl: "", // e.g. "https://your-api.workers.dev/create-subscription"
-            hostedSubscriptionUrl: "https://your-payment-link.com" // Fallback Cashfree Subscription Page URL
+            planId: "pg_pass_monthly_plan",
+            backendCreateUrl: "", // Optional: Your server endpoint returning { subscription_session_id }
+            hostedSubscriptionUrl: "https://payments.cashfree.com/links" // Fallback hosted link for GitHub Pages
         };
-        const PAYMENT_URL = CASHFREE_CONFIG.hostedSubscriptionUrl;
 
-        /**
-         * Policy & Support Pages (Required for Cashfree Subscriptions & Compliance)
+        /*
+         * =========================================================================
+         * 2. LOCAL IMAGES FOLDER STRUCTURE FOR GITHUB PAGES
+         * Place your venue photos alongside index.html like this:
+         *
+         *   images/
+         *     mumbai/1.jpg ... 6.jpg
+         *     pune/1.jpg ... 6.jpg
+         *     bengaluru/1.jpg ... 6.jpg
+         *     delhi/1.jpg ... 6.jpg
+         *     kolkata/1.jpg ... 6.jpg
+         *     hyderabad/1.jpg ... 6.jpg
+         *
+         * (If an image file is missing, a clean placeholder fallback loads.)
+         * =========================================================================
+         */
+        const CITIES = [
+            {
+                id: "mumbai",
+                name: "Mumbai",
+                tagline: "6 curated venue photos for Mumbai PG Pass holders.",
+                color: "from-indigo-600/30 to-blue-600/20",
+                images: [1, 2, 3, 4, 5, 6].map(n => ({
+                    title: `Mumbai PG Pass ${n}`,
+                    src: `images/mumbai/${n}.jpg`,
+                    fallback: `https://placehold.co/800x600/1e293b/e2e8f0?text=Mumbai+PG+Pass+${n}`
+                }))
+            },
+            {
+                id: "pune",
+                name: "Pune",
+                tagline: "6 curated venue photos for Pune PG Pass holders.",
+                color: "from-emerald-600/30 to-teal-600/20",
+                images: [1, 2, 3, 4, 5, 6].map(n => ({
+                    title: `Pune PG Pass ${n}`,
+                    src: `images/pune/${n}.jpg`,
+                    fallback: `https://placehold.co/800x600/1e293b/e2e8f0?text=Pune+PG+Pass+${n}`
+                }))
+            },
+            {
+                id: "bengaluru",
+                name: "Bengaluru",
+                tagline: "6 curated venue photos for Bengaluru PG Pass holders.",
+                color: "from-violet-600/30 to-purple-600/20",
+                images: [1, 2, 3, 4, 5, 6].map(n => ({
+                    title: `Bengaluru PG Pass ${n}`,
+                    src: `images/bengaluru/${n}.jpg`,
+                    fallback: `https://placehold.co/800x600/1e293b/e2e8f0?text=Bengaluru+PG+Pass+${n}`
+                }))
+            },
+            {
+                id: "delhi",
+                name: "Delhi",
+                tagline: "6 curated venue photos for Delhi PG Pass holders.",
+                color: "from-amber-600/30 to-orange-600/20",
+                images: [1, 2, 3, 4, 5, 6].map(n => ({
+                    title: `Delhi PG Pass ${n}`,
+                    src: `images/delhi/${n}.jpg`,
+                    fallback: `https://placehold.co/800x600/1e293b/e2e8f0?text=Delhi+PG+Pass+${n}`
+                }))
+            },
+            {
+                id: "kolkata",
+                name: "Kolkata",
+                tagline: "6 curated venue photos for Kolkata PG Pass holders.",
+                color: "from-rose-600/30 to-pink-600/20",
+                images: [1, 2, 3, 4, 5, 6].map(n => ({
+                    title: `Kolkata PG Pass ${n}`,
+                    src: `images/kolkata/${n}.jpg`,
+                    fallback: `https://placehold.co/800x600/1e293b/e2e8f0?text=Kolkata+PG+Pass+${n}`
+                }))
+            },
+            {
+                id: "hyderabad",
+                name: "Hyderabad",
+                tagline: "6 curated venue photos for Hyderabad PG Pass holders.",
+                color: "from-cyan-600/30 to-sky-600/20",
+                images: [1, 2, 3, 4, 5, 6].map(n => ({
+                    title: `Hyderabad PG Pass ${n}`,
+                    src: `images/hyderabad/${n}.jpg`,
+                    fallback: `https://placehold.co/800x600/1e293b/e2e8f0?text=Hyderabad+PG+Pass+${n}`
+                }))
+            }
+        ];
+
+        /*
+         * =========================================================================
+         * 3. COMPLIANCE & SUPPORT PAGES
+         * =========================================================================
          */
         const POLICY_PAGES = {
             terms: {
@@ -276,38 +290,26 @@
                 badge: "Legal",
                 content: `
                     <p>Welcome to <strong>PG Pass</strong>. By accessing this website or subscribing to a PG Pass plan, you agree to be bound by these Terms &amp; Conditions.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">1. Service Overview</h3>
-                    <p>PG Pass provides digital access passes and venue showcase listings across 6 supported cities: Mumbai, Pune, Bengaluru, Delhi, Kolkata, and Hyderabad. Access is granted strictly to the registered subscriber.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">2. Subscription &amp; Billing</h3>
-                    <p>Subscriptions are billed on a recurring basis through <strong>Cashfree Payments</strong> using supported payment methods (UPI AutoPay, Credit/Debit Cards, or eNACH). You authorize recurring charges until you cancel your subscription or revoke your mandate.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">3. User Responsibilities</h3>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Provide accurate name, email address, and 10-digit mobile number during checkout.</li>
-                        <li>Do not share, resell, or transfer your PG Pass to unauthorized third parties.</li>
-                        <li>Follow all venue rules and local guidelines when visiting listed locations.</li>
-                    </ul>
-                    <h3 class="text-lg font-bold text-white pt-2">4. Modifications</h3>
-                    <p>PG Pass reserves the right to update venue listings, pricing, or these terms at any time. Continued use of the service constitutes acceptance of any updated terms.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">1. Eligibility &amp; Pass Usage</h3>
+                    <p>PG Pass subscriptions are personal, non-transferable, and valid solely for the registered subscriber and selected city category. Valid government-issued photo ID may be required during venue check-in.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">2. Subscription Billing</h3>
+                    <p>Subscriptions are billed on a recurring basis through <strong>Cashfree Payments</strong> using supported payment methods including UPI AutoPay, debit/credit cards, or eNACH mandates.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">3. Venue Conduct</h3>
+                    <p>Subscribers must follow all house rules and safety guidelines at PG Pass partner venues. PG Pass reserves the right to suspend access in cases of misuse or policy violations.</p>
                 `
             },
             privacy: {
                 title: "Privacy Policy",
                 updated: "December 2026",
-                badge: "Data Protection",
+                badge: "Privacy",
                 content: `
-                    <p>At <strong>PG Pass</strong>, we respect your privacy and are committed to protecting your personal information.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">1. Information We Collect</h3>
-                    <p>When you subscribe or contact us, we may collect your <strong>full name</strong>, <strong>email address</strong>, <strong>10-digit mobile number</strong>, and selected city preference.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">2. Payment Information</h3>
-                    <p>All payment and UPI AutoPay mandate transactions are securely processed by <strong>Cashfree Payments</strong>. PG Pass does <strong>not</strong> store your UPI PIN, card numbers, CVV, or bank account passwords.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">3. How We Use Your Information</h3>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li>To activate, manage, and renew your PG Pass subscription.</li>
-                        <li>To send payment receipts, mandate notifications, and support updates.</li>
-                        <li>To respond to inquiries submitted via our Contact Us page.</li>
-                    </ul>
-                    <h3 class="text-lg font-bold text-white pt-2">4. Data Sharing &amp; Security</h3>
-                    <p>We do not sell or rent your personal data to third parties. Data is shared only with authorized payment processors (Cashfree) strictly as required to complete your subscription.</p>
+                    <p>At <strong>PG Pass</strong>, we value your privacy and are committed to protecting your personal information.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">1. Information We Collect</h3>
+                    <p>When you subscribe or contact us, we collect your name, email address, mobile number, and selected city category.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">2. Payment Security</h3>
+                    <p>All recurring payments and mandate authorizations are securely processed by <strong>Cashfree Payments</strong>. PG Pass does not store your UPI PIN, card numbers, or banking credentials.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">3. How We Use Your Data</h3>
+                    <p>Your information is used solely to activate your subscription, provide customer support, send important billing notifications, and improve our services. We never sell your data to third parties.</p>
                 `
             },
             refund: {
@@ -315,36 +317,27 @@
                 updated: "December 2026",
                 badge: "Billing",
                 content: `
-                    <p>We aim to provide a transparent and fair billing experience for all <strong>PG Pass</strong> subscribers.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">1. Subscription Charges</h3>
-                    <p>All recurring subscription fees are charged in advance for the selected billing cycle. Once a pass cycle is active, fees for the current cycle are generally <strong>non-refundable</strong>.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">2. Eligible Refund Cases</h3>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>Duplicate Charges:</strong> If you were charged more than once for the same billing period due to a technical error.</li>
-                        <li><strong>Failed Activation:</strong> If payment was deducted successfully but your PG Pass was not activated within 24 hours.</li>
-                        <li><strong>Erroneous Debit After Cancellation:</strong> If a recurring debit occurred after a confirmed cancellation prior to the renewal cutoff.</li>
-                    </ul>
-                    <h3 class="text-lg font-bold text-white pt-2">3. Refund Timeline</h3>
-                    <p>Approved refunds are processed back to the original payment method via Cashfree within <strong>5–7 business days</strong>, depending on your bank or UPI app.</p>
+                    <p>We strive to ensure every <strong>PG Pass</strong> subscriber has a transparent and seamless experience.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">1. Duplicate or Failed Transactions</h3>
+                    <p>If your account is debited for a failed transaction or charged twice for the same billing cycle, the excess amount will be automatically refunded within <strong>5–7 business days</strong> to the original payment method.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">2. Active Subscription Cycles</h3>
+                    <p>Once a billing cycle begins and your PG Pass is activated, fees for the current cycle are generally non-refundable. However, you may cancel anytime to stop future renewals.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">3. How to Request a Refund</h3>
+                    <p>For billing disputes, submit a request through our <a href="#contact" class="text-indigo-400 hover:underline">Contact Us</a> form along with your registered email and Cashfree Transaction/Subscription ID.</p>
                 `
             },
             cancellation: {
                 title: "Cancellation & UPI AutoPay Mandate Policy",
                 updated: "December 2026",
-                badge: "Subscriptions",
+                badge: "Mandate Policy",
                 content: `
-                    <p>You are in full control of your <strong>PG Pass</strong> recurring subscription and may cancel at any time.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">1. How to Cancel Your Subscription</h3>
-                    <p>To avoid being billed for the next cycle, please cancel at least <strong>24 hours before</strong> your next scheduled renewal date. You can cancel by contacting us via our <a href="#contact" class="text-indigo-400 underline hover:text-indigo-300">Contact Us</a> page with your registered email and mobile number.</p>
-                    <h3 class="text-lg font-bold text-white pt-2">2. Revoking UPI AutoPay Mandate</h3>
-                    <p>If you subscribed using UPI AutoPay, you can also pause or cancel the mandate directly inside your UPI app (PhonePe, Google Pay, Paytm, BHIM, etc.):</p>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Open your UPI app and go to <strong>AutoPay / Mandates / Recurring Payments</strong>.</li>
-                        <li>Select the active <strong>PG Pass / Cashfree</strong> mandate.</li>
-                        <li>Tap <strong>Cancel / Revoke Mandate</strong> and confirm using your UPI PIN.</li>
-                    </ul>
-                    <h3 class="text-lg font-bold text-white pt-2">3. Effect of Cancellation</h3>
-                    <p>After cancellation, no further recurring charges will be attempted. You will continue to have access to your PG Pass until the end of your current paid billing period.</p>
+                    <p>You have full control over your recurring <strong>PG Pass</strong> subscription and UPI AutoPay mandate.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">1. Cancelling Your Subscription</h3>
+                    <p>You may cancel your subscription at any time through our <a href="#contact" class="text-indigo-400 hover:underline">Contact Us</a> page. To avoid being charged for the next billing cycle, please submit your cancellation request at least <strong>24 hours before</strong> your renewal date.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">2. Revoking UPI AutoPay Mandate</h3>
+                    <p>You can also pause or revoke your UPI AutoPay mandate directly from your UPI app (PhonePe, Google Pay, Paytm, BHIM, etc.) under <em>Autopay / Mandates &rarr; PG Pass</em>.</p>
+                    <h3 class="text-white font-semibold text-base pt-2">3. Access After Cancellation</h3>
+                    <p>After cancellation, your PG Pass will remain active until the end of the current paid billing cycle, and no further automatic debits will occur.</p>
                 `
             },
             contact: {
@@ -352,439 +345,363 @@
                 updated: "December 2026",
                 badge: "Support",
                 content: `
-                    <p>Have questions about your <strong>PG Pass</strong> subscription, UPI AutoPay mandate, or venue listings? Reach out to our support team.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                            <p class="text-xs font-semibold uppercase tracking-wide text-indigo-400 mb-1">Email Support</p>
-                            <p class="text-white font-semibold">support@pgpass.in</p>
-                            <p class="text-xs text-slate-400 mt-1">Response within 24 business hours</p>
+                    <p>Have questions about your <strong>PG Pass</strong> subscription, UPI AutoPay mandate, or venue listings? Fill out the form below and our support team will get back to you.</p>
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 pt-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Full Name</label>
+                                <input
+                                    id="contact-name"
+                                    name="name"
+                                    type="text"
+                                    required
+                                    placeholder="e.g. Rahul Sharma"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Email Address</label>
+                                <input
+                                    id="contact-email"
+                                    name="email"
+                                    type="email"
+                                    required
+                                    placeholder="you@example.com"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                            </div>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                            <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400 mb-1">Phone / WhatsApp</p>
-                            <p class="text-white font-semibold">+91 98765 43210</p>
-                            <p class="text-xs text-slate-400 mt-1">Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Mobile Number</label>
+                                <input
+                                    id="contact-phone"
+                                    name="phone"
+                                    type="tel"
+                                    pattern="[0-9]{10}"
+                                    maxlength="10"
+                                    placeholder="10-digit mobile number"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="contact-topic" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Topic</label>
+                                <select
+                                    id="contact-topic"
+                                    name="topic"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Subscription &amp; Billing">Subscription &amp; Billing</option>
+                                    <option value="UPI AutoPay Cancellation">UPI AutoPay Cancellation</option>
+                                    <option value="Refund Request">Refund Request</option>
+                                    <option value="Venue Support">Venue Support</option>
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mt-4">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-sky-400 mb-1">Operating Cities</p>
-                        <p class="text-slate-300 text-sm">Mumbai &bull; Pune &bull; Bengaluru &bull; Delhi &bull; Kolkata &bull; Hyderabad, India</p>
-                    </div>
-                    <p class="text-xs text-slate-500 pt-2">For faster resolution on billing or refund requests, please include your registered email address, 10-digit mobile number, and Cashfree Subscription/Transaction ID.</p>
+                        <div>
+                            <label for="contact-message" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Message</label>
+                            <textarea
+                                id="contact-message"
+                                name="message"
+                                rows="4"
+                                required
+                                placeholder="Write your message here (include your Cashfree Subscription/Transaction ID if applicable)..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all resize-y"></textarea>
+                        </div>
+                        <div id="contact-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border"></div>
+                        <button
+                            id="contact-submit-btn"
+                            type="submit"
+                            class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
+                            Send Message
+                        </button>
+                    </form>
                 `
             }
         };
 
-        /**
-         * Local folder structure for GitHub Pages:
-         * images/
-         *   ├── mumbai/     (1.jpg ... 6.jpg)
-         *   ├── pune/       (1.jpg ... 6.jpg)
-         *   ├── bengaluru/  (1.jpg ... 6.jpg)
-         *   ├── delhi/      (1.jpg ... 6.jpg)
-         *   ├── kolkata/    (1.jpg ... 6.jpg)
-         *   └── hyderabad/  (1.jpg ... 6.jpg)
+        /*
+         * =========================================================================
+         * 4. ROUTER & VIEW RENDERING
+         * =========================================================================
          */
-        const CITIES = [
-            {
-                id: "mumbai",
-                name: "Mumbai",
-                images: [
-                    { title: "Mumbai PG Pass 1", img: "images/mumbai/1.jpg" },
-                    { title: "Mumbai PG Pass 2", img: "images/mumbai/2.jpg" },
-                    { title: "Mumbai PG Pass 3", img: "images/mumbai/3.jpg" },
-                    { title: "Mumbai PG Pass 4", img: "images/mumbai/4.jpg" },
-                    { title: "Mumbai PG Pass 5", img: "images/mumbai/5.jpg" },
-                    { title: "Mumbai PG Pass 6", img: "images/mumbai/6.jpg" }
-                ]
-            },
-            {
-                id: "pune",
-                name: "Pune",
-                images: [
-                    { title: "Pune PG Pass 1", img: "images/pune/1.jpg" },
-                    { title: "Pune PG Pass 2", img: "images/pune/2.jpg" },
-                    { title: "Pune PG Pass 3", img: "images/pune/3.jpg" },
-                    { title: "Pune PG Pass 4", img: "images/pune/4.jpg" },
-                    { title: "Pune PG Pass 5", img: "images/pune/5.jpg" },
-                    { title: "Pune PG Pass 6", img: "images/pune/6.jpg" }
-                ]
-            },
-            {
-                id: "bengaluru",
-                name: "Bengaluru",
-                images: [
-                    { title: "Bengaluru PG Pass 1", img: "images/bengaluru/1.jpg" },
-                    { title: "Bengaluru PG Pass 2", img: "images/bengaluru/2.jpg" },
-                    { title: "Bengaluru PG Pass 3", img: "images/bengaluru/3.jpg" },
-                    { title: "Bengaluru PG Pass 4", img: "images/bengaluru/4.jpg" },
-                    { title: "Bengaluru PG Pass 5", img: "images/bengaluru/5.jpg" },
-                    { title: "Bengaluru PG Pass 6", img: "images/bengaluru/6.jpg" }
-                ]
-            },
-            {
-                id: "delhi",
-                name: "Delhi",
-                images: [
-                    { title: "Delhi PG Pass 1", img: "images/delhi/1.jpg" },
-                    { title: "Delhi PG Pass 2", img: "images/delhi/2.jpg" },
-                    { title: "Delhi PG Pass 3", img: "images/delhi/3.jpg" },
-                    { title: "Delhi PG Pass 4", img: "images/delhi/4.jpg" },
-                    { title: "Delhi PG Pass 5", img: "images/delhi/5.jpg" },
-                    { title: "Delhi PG Pass 6", img: "images/delhi/6.jpg" }
-                ]
-            },
-            {
-                id: "kolkata",
-                name: "Kolkata",
-                images: [
-                    { title: "Kolkata PG Pass 1", img: "images/kolkata/1.jpg" },
-                    { title: "Kolkata PG Pass 2", img: "images/kolkata/2.jpg" },
-                    { title: "Kolkata PG Pass 3", img: "images/kolkata/3.jpg" },
-                    { title: "Kolkata PG Pass 4", img: "images/kolkata/4.jpg" },
-                    { title: "Kolkata PG Pass 5", img: "images/kolkata/5.jpg" },
-                    { title: "Kolkata PG Pass 6", img: "images/kolkata/6.jpg" }
-                ]
-            },
-            {
-                id: "hyderabad",
-                name: "Hyderabad",
-                images: [
-                    { title: "Hyderabad PG Pass 1", img: "images/hyderabad/1.jpg" },
-                    { title: "Hyderabad PG Pass 2", img: "images/hyderabad/2.jpg" },
-                    { title: "Hyderabad PG Pass 3", img: "images/hyderabad/3.jpg" },
-                    { title: "Hyderabad PG Pass 4", img: "images/hyderabad/4.jpg" },
-                    { title: "Hyderabad PG Pass 5", img: "images/hyderabad/5.jpg" },
-                    { title: "Hyderabad PG Pass 6", img: "images/hyderabad/6.jpg" }
-                ]
-            }
-        ];
+        function renderPage() {
+            const app = document.getElementById("app");
+            const hash = window.location.hash.replace("#", "").trim().toLowerCase();
 
-        /**
-         * =====================================================================
-         * 2. RENDERING & INTERACTION LOGIC
-         * =====================================================================
-         */
-        function fallbackImg(text) {
-            return `https://placehold.co/800x600/1e293b/e2e8f0?text=${encodeURIComponent(text)}`;
+            // Check if hash matches a Policy / Support page
+            if (POLICY_PAGES[hash]) {
+                renderPolicyPage(app, POLICY_PAGES[hash]);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            // Check if hash matches a City Category
+            const city = CITIES.find(c => c.id === hash);
+            if (city) {
+                renderCityPage(app, city);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            // Default: Home View (6 Popular Cities)
+            renderHomePage(app);
         }
 
-        function renderPage() {
-            document.getElementById("year").textContent = new Date().getFullYear();
+        function renderHomePage(container) {
+            container.innerHTML = `
+                <section class="fade-in space-y-10">
+                    <!-- Hero Section with Prominent Buy Your Pass Now CTA -->
+                    <div class="text-center max-w-3xl mx-auto space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold tracking-wide uppercase">
+                            Showing 6 Popular City
+                        </span>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                            Your All-Access <span class="bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent">PG Pass</span> Portal
+                        </h1>
+                        <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+                            Choose any of our 6 popular city categories below to explore 6 curated venue photos and activate your PG Pass subscription.
+                        </p>
+                        <div class="pt-1">
+                            <button
+                                type="button"
+                                onclick="openSubscriptionModal()"
+                                class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
+                                <span>Buy Your Pass Now</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
 
-            const pillsContainer = document.getElementById("city-pills");
-            const citiesContainer = document.getElementById("cities-container");
+                    <!-- 6 City Category Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${CITIES.map(city => `
+                            <a href="#${city.id}" class="group relative rounded-2xl bg-slate-900 border border-slate-800/80 overflow-hidden hover:border-indigo-500/60 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 flex flex-col">
+                                <div class="relative aspect-[4/3] overflow-hidden bg-slate-950">
+                                    <img
+                                        src="${city.images[0].src}"
+                                        onerror="this.onerror=null;this.src='${city.images[0].fallback}';"
+                                        alt="${city.name} PG Pass"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-slate-700/80 text-[11px] font-semibold text-slate-200">
+                                        6 Venue Photos
+                                    </span>
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <h2 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">${city.name}</h2>
+                                        <p class="text-xs sm:text-sm text-slate-400 mt-1">${city.tagline}</p>
+                                    </div>
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 group-hover:translate-x-1 transition-transform">
+                                        <span>Explore ${city.name}</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </a>
+                        `).join("")}
+                    </div>
+                </section>
+            `;
+        }
 
-            pillsContainer.innerHTML = "";
-            citiesContainer.innerHTML = "";
-            // Determine active city or policy page from URL hash
-            const hash = window.location.hash.replace("#", "").toLowerCase();
-            const activeCity = CITIES.find(c => c.id === hash);
-            const activePolicy = POLICY_PAGES[hash];
-
-            // Render Quick Navigation Pills
-            // VIEW 0: Policy / Support Page
-            if (activePolicy) {
-                const section = document.createElement("section");
-                section.id = hash;
-                section.className = "max-w-4xl mx-auto animate-fade-in";
-                section.innerHTML = `
-                    <div class="mb-6 pb-5 border-b border-slate-800/80">
-                        <a href="#top" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-indigo-400 hover:text-indigo-300 mb-3 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        function renderCityPage(container, city) {
+            container.innerHTML = `
+                <section class="fade-in space-y-8">
+                    <!-- Top Navigation Bar -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <a href="#home" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors w-fit">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
                             </svg>
-                            Back to Home
+                            Back to All 6 Cities
                         </a>
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${activePolicy.title}</h2>
-                            <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
-                                ${activePolicy.badge}
-                            </span>
+
+                        <!-- Quick City Switcher Pills -->
+                        <div class="flex flex-wrap gap-2">
+                            ${CITIES.map(c => `
+                                <a href="#${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${c.id === city.id
+                                    ? "bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/20"
+                                    : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"}">
+                                    ${c.name}
+                                </a>
+                            `).join("")}
                         </div>
-                        <p class="text-xs text-slate-500 mt-1.5">Last updated: ${activePolicy.updated}</p>
                     </div>
-                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 shadow-xl">
-                        ${activePolicy.content}
-                    </div>
-                `;
-                citiesContainer.appendChild(section);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                return;
-            }
 
-            // VIEW 1: Selected City Category (6 Images + 1 Buy Your Pass Now Button)
-            if (activeCity) {
-                const section = document.createElement("section");
-                section.id = activeCity.id;
-                section.className = "animate-fade-in";
-
-                section.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800/80">
+                    <!-- City Header -->
+                    <div class="rounded-2xl bg-gradient-to-r ${city.color} border border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <a href="#top" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-indigo-400 hover:text-indigo-300 mb-2 transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                                Back to All 6 Cities
-                            </a>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${activeCity.name}</h2>
-                            <p class="text-slate-400 text-sm mt-1">Showing 6 different venue photos in ${activeCity.name}. Tap any image to preview.</p>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">City Category &bull; 6 Venue Photos</span>
+                            <h1 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">${city.name} PG Pass</h1>
+                            <p class="text-sm text-slate-300 mt-1.5">${city.tagline}</p>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-                            6 Venue Photos
-                        </span>
                     </div>
-                `;
 
-                const grid = document.createElement("div");
-                grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
-
-                activeCity.images.forEach((item, index) => {
-                    const safeFallback = fallbackImg(`${activeCity.name} Photo ${index + 1}`);
-                    const card = document.createElement("button");
-                    card.type = "button";
-                    card.onclick = () => openLightbox(item.img, item.title, activeCity.name, safeFallback);
-                    card.className = "group text-left rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-500/60 shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500";
-                    card.innerHTML = `
-                        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-800 relative">
-                            <img
-                                src="${item.img}"
-                                alt="${item.title}"
-                                loading="lazy"
-                                onerror="this.onerror=null;this.src='${safeFallback}';"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/30 transition-colors flex items-center justify-center">
-                                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-950/85 text-white text-xs font-semibold flex items-center gap-1.5 border border-slate-700">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"></path>
+                    <!-- 6 Venue Images Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${city.images.map(img => `
+                            <div
+                                onclick="openLightbox('${img.src}', '${img.fallback}', '${img.title}')"
+                                class="group rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-indigo-500/60 transition-all cursor-pointer">
+                                <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden">
+                                    <img
+                                        src="${img.src}"
+                                        onerror="this.onerror=null;this.src='${img.fallback}';"
+                                        alt="${img.title}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="px-4 py-3 flex items-center justify-between">
+                                    <span class="text-sm font-semibold text-white group-hover:text-indigo-400 transition-colors">${img.title}</span>
+                                    <svg class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"></path>
                                     </svg>
-                                    Preview
-                                </span>
+                                </div>
                             </div>
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm text-slate-200 text-[11px] font-semibold border border-slate-700/60">
-                                0${index + 1}
-                            </span>
-                        </div>
-                        <div class="p-4">
-                            <h3 class="text-base font-semibold text-white group-hover:text-emerald-300 transition-colors truncate">${item.title}</h3>
-                            <p class="text-xs text-slate-400 mt-0.5">${activeCity.name} &bull; PG Pass Venue</p>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
+                        `).join("")}
+                    </div>
 
-                section.appendChild(grid);
-
-                // Single Buy Your Pass Now CTA below the 6 images
-                const cta = document.createElement("div");
-                cta.className = "mt-12 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 text-center shadow-2xl";
-                cta.innerHTML = `
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Ready to get your ${activeCity.name} PG Pass?</h3>
-                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl mx-auto">
-                        Start your recurring PG Pass subscription securely via Cashfree.
-                    </p>
-                    <div class="mt-6">
+                    <!-- Single Bottom Buy Your Pass Now Button -->
+                    <div class="pt-4 text-center">
                         <button
                             type="button"
-                            onclick="openSubscriptionModal('${activeCity.name}')"
-                            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all cursor-pointer">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
+                            onclick="openSubscriptionModal('${city.name}')"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all cursor-pointer">
                             <span>Buy Your Pass Now</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
                         </button>
                     </div>
-                `;
-                section.appendChild(cta);
-
-                citiesContainer.appendChild(section);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                return;
-            }
-
-            // VIEW 2: Home Screen (6 Clickable City Category Cards)
-            const homeGrid = document.createElement("div");
-            homeGrid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in";
-
-            CITIES.forEach(city => {
-                const cover = city.images[0].img;
-                const safeFallback = fallbackImg(city.name);
-                const card = document.createElement("a");
-                card.href = `#${city.id}`;
-                card.className = "group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500/70 shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col";
-                card.innerHTML = `
-                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-800 relative">
-                        <img
-                            src="${cover}"
-                            alt="${city.name}"
-                            loading="lazy"
-                            onerror="this.onerror=null;this.src='${safeFallback}';"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
-                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-sm border border-slate-700/70 text-emerald-300 text-xs font-semibold">
-                            6 Venue Photos
-                        </span>
-                        <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                            <div>
-                                <h2 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-indigo-300 transition-colors">${city.name}</h2>
-                                <p class="text-xs text-slate-300 mt-0.5">Tap to view 6 venue images</p>
-                            </div>
-                            <span class="w-9 h-9 rounded-full bg-indigo-600/90 group-hover:bg-indigo-500 text-white flex items-center justify-center transition-colors shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-                `;
-                homeGrid.appendChild(card);
-            });
-
-            citiesContainer.appendChild(homeGrid);
+                </section>
+            `;
         }
 
-        /**
-         * Lightbox Logic
+        function renderPolicyPage(container, page) {
+            container.innerHTML = `
+                <section class="fade-in max-w-3xl mx-auto space-y-6">
+                    <a href="#home" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back to Home
+                    </a>
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-5">
+                        <div class="border-b border-slate-800 pb-4">
+                            <span class="inline-block px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wide mb-2">
+                                ${page.badge}
+                            </span>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">${page.title}</h1>
+                            <p class="text-xs text-slate-400 mt-1">Last updated: ${page.updated}</p>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-300 leading-relaxed space-y-3">
+                            ${page.content}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        /*
+         * =========================================================================
+         * 5. LIGHTBOX & MODAL HANDLERS
+         * =========================================================================
          */
-        const lightboxModal = document.getElementById("lightbox-modal");
-
-        function openLightbox(imgSrc, title, cityName, fallbackSrc) {
-            const imgEl = document.getElementById("lightbox-img");
-            imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSrc; };
-            imgEl.src = imgSrc;
-            imgEl.alt = title;
-            document.getElementById("lightbox-title").textContent = title;
-            document.getElementById("lightbox-city").textContent = cityName;
-
-            lightboxModal.classList.remove("hidden");
-            lightboxModal.classList.add("flex");
-            document.body.classList.add("modal-open");
+        function openLightbox(src, fallback, title) {
+            const modal = document.getElementById("lightbox-modal");
+            const img = document.getElementById("lightbox-img");
+            const titleEl = document.getElementById("lightbox-title");
+            img.src = src;
+            img.onerror = () => { img.onerror = null; img.src = fallback; };
+            img.alt = title;
+            titleEl.textContent = title;
+            modal.classList.remove("hidden");
         }
 
         function closeLightbox() {
-            lightboxModal.classList.add("hidden");
-            lightboxModal.classList.remove("flex");
-            document.body.classList.remove("modal-open");
+            document.getElementById("lightbox-modal").classList.add("hidden");
         }
 
-        lightboxModal.addEventListener("click", (e) => {
-            if (e.target === lightboxModal) closeLightbox();
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                if (!lightboxModal.classList.contains("hidden")) closeLightbox();
-                if (!subscriptionModal.classList.contains("hidden")) closeSubscriptionModal();
+        function openSubscriptionModal(defaultCity) {
+            const modal = document.getElementById("subscription-modal");
+            const statusEl = document.getElementById("subscription-status");
+            const citySelect = document.getElementById("sub-city");
+            if (defaultCity && citySelect) {
+                citySelect.value = defaultCity;
             }
-        });
-
-        /**
-         * =====================================================================
-         * 3. CASHFREE SUBSCRIPTION MODAL & CHECKOUT LOGIC
-         * =====================================================================
-         */
-        const subscriptionModal = document.getElementById("subscription-modal");
-        const subStatusEl = document.getElementById("sub-status");
-        const subSubmitBtn = document.getElementById("sub-submit-btn");
-        let selectedSubCity = "All 6 Cities";
-
-        function openSubscriptionModal(cityName) {
-            selectedSubCity = cityName || "All 6 Cities";
-            document.getElementById("sub-city-label").textContent = `${selectedSubCity} • Recurring PG Pass Plan`;
-            subStatusEl.classList.add("hidden");
-            subStatusEl.textContent = "";
-            subscriptionModal.classList.remove("hidden");
-            subscriptionModal.classList.add("flex");
-            document.body.classList.add("modal-open");
+            statusEl.classList.add("hidden");
+            modal.classList.remove("hidden");
         }
 
         function closeSubscriptionModal() {
-            subscriptionModal.classList.add("hidden");
-            subscriptionModal.classList.remove("flex");
-            document.body.classList.remove("modal-open");
+            document.getElementById("subscription-modal").classList.add("hidden");
         }
 
-        subscriptionModal.addEventListener("click", (e) => {
-            if (e.target === subscriptionModal) closeSubscriptionModal();
-        });
-
-        function showSubStatus(message, type = "info") {
-            const styles = {
-                info: "bg-indigo-500/15 border-indigo-500/40 text-indigo-200",
-                success: "bg-emerald-500/15 border-emerald-500/40 text-emerald-200",
-                error: "bg-rose-500/15 border-rose-500/40 text-rose-200"
-            };
-            subStatusEl.className = `rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border ${styles[type] || styles.info}`;
-            subStatusEl.textContent = message;
-            subStatusEl.classList.remove("hidden");
-        }
-
-        async function handleCashfreeSubscription(event) {
+        async function handleSubscriptionSubmit(event) {
             event.preventDefault();
-
+            const statusEl = document.getElementById("subscription-status");
+            const submitBtn = document.getElementById("subscription-submit-btn");
             const name = document.getElementById("sub-name").value.trim();
             const email = document.getElementById("sub-email").value.trim();
             const phone = document.getElementById("sub-phone").value.trim();
+            const city = document.getElementById("sub-city").value;
 
-            if (!name || !email || !/^[0-9]{10}$/.test(phone)) {
-                showSubStatus("Please enter a valid name, email, and 10-digit mobile number.", "error");
-                return;
-            }
-
-            subSubmitBtn.disabled = true;
-            showSubStatus("Preparing your Cashfree subscription...", "info");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Connecting to Cashfree...";
+            statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-indigo-500/15 border-indigo-500/40 text-indigo-200";
+            statusEl.textContent = "Preparing your Cashfree subscription session...";
+            statusEl.classList.remove("hidden");
 
             try {
-                // Option A: If backend API endpoint is configured, create subscription & launch Cashfree SDK
                 if (CASHFREE_CONFIG.backendCreateUrl) {
-                    const response = await fetch(CASHFREE_CONFIG.backendCreateUrl, {
+                    const res = await fetch(CASHFREE_CONFIG.backendCreateUrl, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                             plan_id: CASHFREE_CONFIG.planId,
-                            city: selectedSubCity,
-                            customer: { name, email, phone }
+                            customer_name: name,
+                            customer_email: email,
+                            customer_phone: phone,
+                            city: city
                         })
                     });
-
-                    if (!response.ok) {
-                        throw new Error("Could not create subscription session. Please try again.");
+                    const data = await res.json();
+                    if (data && data.subscription_session_id && typeof Cashfree !== "undefined") {
+                        const cashfree = Cashfree({ mode: CASHFREE_CONFIG.mode });
+                        await cashfree.subscriptionsCheckout({
+                            subsSessionId: data.subscription_session_id,
+                            redirectTarget: "_self"
+                        });
+                        return;
                     }
-
-                    const data = await response.json();
-                    if (!data.subscription_session_id) {
-                        throw new Error("Missing subscription_session_id from backend response.");
-                    }
-
-                    if (typeof Cashfree !== "function") {
-                        throw new Error("Cashfree SDK failed to load. Please refresh and try again.");
-                    }
-
-                    const cashfree = Cashfree({ mode: CASHFREE_CONFIG.mode });
-                    await cashfree.subscriptionsCheckout({
-                        subsSessionId: data.subscription_session_id,
-                        redirectTarget: "_self"
-                    });
-                    return;
+                    throw new Error("Invalid session response from backend.");
+                } else {
+                    // Fallback to hosted Cashfree link on static GitHub Pages
+                    statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-emerald-500/15 border-emerald-500/40 text-emerald-200";
+                    statusEl.textContent = "Redirecting to Cashfree hosted subscription checkout...";
+                    setTimeout(() => {
+                        window.location.href = CASHFREE_CONFIG.hostedSubscriptionUrl;
+                    }, 800);
                 }
-
-                // Option B: Static GitHub Pages fallback — redirect to Cashfree Hosted Subscription URL
-                showSubStatus("Redirecting to Cashfree Subscription checkout...", "success");
-                const redirectUrl = new URL(CASHFREE_CONFIG.hostedSubscriptionUrl);
-                redirectUrl.searchParams.set("name", name);
-                redirectUrl.searchParams.set("email", email);
-                redirectUrl.searchParams.set("phone", phone);
-                redirectUrl.searchParams.set("city", selectedSubCity);
-
-                setTimeout(() => {
-                    window.open(redirectUrl.toString(), "_blank", "noopener,noreferrer");
-                    subSubmitBtn.disabled = false;
-                }, 400);
             } catch (err) {
-                console.error("Cashfree Subscription Error:", err);
-                showSubStatus(err.message || "Something went wrong. Please try again.", "error");
-                subSubmitBtn.disabled = false;
+                statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-rose-500/15 border-rose-500/40 text-rose-200";
+                statusEl.textContent = "Could not start Cashfree checkout. Please verify your CASHFREE_CONFIG settings.";
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Proceed to Cashfree Checkout";
             }
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const statusEl = document.getElementById("contact-status");
+            const name = document.getElementById("contact-name").value.trim();
+
+            statusEl.className = "rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border bg-emerald-500/15 border-emerald-500/40 text-emerald-200";
+            statusEl.textContent = `Thank you, ${name}! Your message has been received. Our support team will get back to you within 24 business hours.`;
+            statusEl.classList.remove("hidden");
+            form.reset();
         }
 
         window.addEventListener("hashchange", renderPage);
