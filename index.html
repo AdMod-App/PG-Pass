@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Cashfree Web SDK v3 (for Subscriptions & Payments) -->
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -56,18 +58,17 @@
                     </span>
                 </a>
 
-                <!-- Right: Direct "Buy Your Pass Now" Link -->
-                <a
-                    id="header-buy-link"
-                    href="https://payments.cashfree.com/forms/pg-pass"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all">
+                <!-- Right: Cashfree Subscription "Buy Your Pass Now" Button -->
+                <button
+                    id="header-buy-btn"
+                    type="button"
+                    onclick="openSubscriptionModal()"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all cursor-pointer">
                     <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                     <span>Buy Your Pass Now</span>
-                </a>
+                </button>
             </div>
         </div>
     </header>
@@ -91,9 +92,22 @@
                         One PG Pass.
                     </span>
                 </h1>
-           <!--     <p class="mt-4 text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                <p class="mt-4 text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
                     Select a city category below to view 6 different venue images and get your PG Pass.
-                </p> -->
+                </p>
+
+                <!-- Prominent Top CTA Button -->
+                <div class="mt-7 flex justify-center">
+                    <button
+                        type="button"
+                        onclick="openSubscriptionModal()"
+                        class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <span>Buy Your Pass Now</span>
+                    </button>
+                </div>
 
                 <!-- Quick Jump Pills -->
                 <nav id="city-pills" aria-label="Select city category" class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -110,10 +124,19 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 py-8 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-            <p>&copy; <span id="year">2026</span> PG Pass. All rights reserved.</p>
-            <p>Mumbai &bull; Pune &bull; Bengaluru &bull; Delhi &bull; Kolkata &bull; Hyderabad</p>
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <nav aria-label="Policy and support links" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-400">
+                <a href="#terms" class="hover:text-indigo-400 transition-colors">Terms &amp; Conditions</a>
+                <a href="#privacy" class="hover:text-indigo-400 transition-colors">Privacy Policy</a>
+                <a href="#refund" class="hover:text-indigo-400 transition-colors">Refund Policy</a>
+                <a href="#cancellation" class="hover:text-indigo-400 transition-colors">Cancellation &amp; UPI AutoPay Mandate Policy</a>
+                <a href="#contact" class="hover:text-indigo-400 transition-colors">Contact Us</a>
+            </nav>
+            <div class="pt-5 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+                <p>&copy; <span id="year">2026</span> PG Pass. All rights reserved.</p>
+                <p>Mumbai &bull; Pune &bull; Bengaluru &bull; Delhi &bull; Kolkata &bull; Hyderabad</p>
+            </div>
         </div>
     </footer>
 
@@ -142,14 +165,214 @@
         </div>
     </div>
 
+    <!-- ==================== CASHFREE SUBSCRIPTION MODAL ==================== -->
+    <div id="subscription-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Cashfree Subscription Checkout">
+        <div class="relative max-w-md w-full bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
+            <!-- Modal Header -->
+            <div class="p-5 sm:p-6 bg-gradient-to-r from-indigo-600/20 to-emerald-600/20 border-b border-slate-800 flex items-start justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold uppercase tracking-wide mb-2">
+                        Secured by Cashfree
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white">Subscribe to PG Pass</h3>
+                    <p id="sub-city-label" class="text-xs sm:text-sm text-slate-300 mt-0.5">All 6 Cities Access &bull; Recurring Plan</p>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeSubscriptionModal()"
+                    class="w-8 h-8 rounded-full bg-slate-950/70 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-colors cursor-pointer shrink-0"
+                    aria-label="Close subscription modal">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="cashfree-sub-form" onsubmit="handleCashfreeSubscription(event)" class="p-5 sm:p-6 space-y-4">
+                <div>
+                    <label for="sub-name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Full Name</label>
+                    <input
+                        id="sub-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder="e.g. Rahul Sharma"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                </div>
+
+                <div>
+                    <label for="sub-email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Email Address</label>
+                    <input
+                        id="sub-email"
+                        name="email"
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                </div>
+
+                <div>
+                    <label for="sub-phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5">Mobile Number</label>
+                    <input
+                        id="sub-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        placeholder="10-digit mobile number"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                </div>
+
+                <!-- Status / Error Message Box -->
+                <div id="sub-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border"></div>
+
+                <button
+                    id="sub-submit-btn"
+                    type="submit"
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                    <span>Proceed to Cashfree Checkout</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+
+                <p class="text-[11px] text-center text-slate-500">
+                    Supports UPI Autopay, Cards &amp; eNACH via Cashfree Subscriptions.
+                </p>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== CONFIGURATION & SCRIPT ==================== -->
     <script>
         /**
          * =====================================================================
-         * 1. SINGLE CONFIGURATION BLOCK (Edit your link & image URLs here!)
+         * 1. CASHFREE SUBSCRIPTION CONFIGURATION (Edit these values to go live!)
          * =====================================================================
+         * GitHub Pages only hosts static files, so you have 2 easy ways to use Cashfree:
+         *  - Option A (Hosted Link - No Backend): Set `hostedSubscriptionUrl` to your
+         *    Cashfree Subscription link from the Cashfree Dashboard.
+         *  - Option B (API Checkout - With Backend): Deploy a tiny endpoint (e.g.
+         *    Cloudflare Worker / Vercel / Node) that calls Cashfree's Create Subscription
+         *    API and returns `{ subscription_session_id }`, then set `backendCreateUrl`.
          */
-        const PAYMENT_URL = "https://payments.cashfree.com/forms/pg-pass";
+        const CASHFREE_CONFIG = {
+            mode: "sandbox", // Change to "production" when going live
+            planId: "pg_pass_monthly", // Your Cashfree Plan ID
+            backendCreateUrl: "", // e.g. "https://your-api.workers.dev/create-subscription"
+            hostedSubscriptionUrl: "https://your-payment-link.com" // Fallback Cashfree Subscription Page URL
+        };
+        const PAYMENT_URL = CASHFREE_CONFIG.hostedSubscriptionUrl;
+
+        /**
+         * Policy & Support Pages (Required for Cashfree Subscriptions & Compliance)
+         */
+        const POLICY_PAGES = {
+            terms: {
+                title: "Terms & Conditions",
+                updated: "December 2026",
+                badge: "Legal",
+                content: `
+                    <p>Welcome to <strong>PG Pass</strong>. By accessing this website or subscribing to a PG Pass plan, you agree to be bound by these Terms &amp; Conditions.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">1. Service Overview</h3>
+                    <p>PG Pass provides digital access passes and venue showcase listings across 6 supported cities: Mumbai, Pune, Bengaluru, Delhi, Kolkata, and Hyderabad. Access is granted strictly to the registered subscriber.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">2. Subscription &amp; Billing</h3>
+                    <p>Subscriptions are billed on a recurring basis through <strong>Cashfree Payments</strong> using supported payment methods (UPI AutoPay, Credit/Debit Cards, or eNACH). You authorize recurring charges until you cancel your subscription or revoke your mandate.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">3. User Responsibilities</h3>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li>Provide accurate name, email address, and 10-digit mobile number during checkout.</li>
+                        <li>Do not share, resell, or transfer your PG Pass to unauthorized third parties.</li>
+                        <li>Follow all venue rules and local guidelines when visiting listed locations.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-white pt-2">4. Modifications</h3>
+                    <p>PG Pass reserves the right to update venue listings, pricing, or these terms at any time. Continued use of the service constitutes acceptance of any updated terms.</p>
+                `
+            },
+            privacy: {
+                title: "Privacy Policy",
+                updated: "December 2026",
+                badge: "Data Protection",
+                content: `
+                    <p>At <strong>PG Pass</strong>, we respect your privacy and are committed to protecting your personal information.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">1. Information We Collect</h3>
+                    <p>When you subscribe or contact us, we may collect your <strong>full name</strong>, <strong>email address</strong>, <strong>10-digit mobile number</strong>, and selected city preference.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">2. Payment Information</h3>
+                    <p>All payment and UPI AutoPay mandate transactions are securely processed by <strong>Cashfree Payments</strong>. PG Pass does <strong>not</strong> store your UPI PIN, card numbers, CVV, or bank account passwords.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">3. How We Use Your Information</h3>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li>To activate, manage, and renew your PG Pass subscription.</li>
+                        <li>To send payment receipts, mandate notifications, and support updates.</li>
+                        <li>To respond to inquiries submitted via our Contact Us page.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-white pt-2">4. Data Sharing &amp; Security</h3>
+                    <p>We do not sell or rent your personal data to third parties. Data is shared only with authorized payment processors (Cashfree) strictly as required to complete your subscription.</p>
+                `
+            },
+            refund: {
+                title: "Refund Policy",
+                updated: "December 2026",
+                badge: "Billing",
+                content: `
+                    <p>We aim to provide a transparent and fair billing experience for all <strong>PG Pass</strong> subscribers.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">1. Subscription Charges</h3>
+                    <p>All recurring subscription fees are charged in advance for the selected billing cycle. Once a pass cycle is active, fees for the current cycle are generally <strong>non-refundable</strong>.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">2. Eligible Refund Cases</h3>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Duplicate Charges:</strong> If you were charged more than once for the same billing period due to a technical error.</li>
+                        <li><strong>Failed Activation:</strong> If payment was deducted successfully but your PG Pass was not activated within 24 hours.</li>
+                        <li><strong>Erroneous Debit After Cancellation:</strong> If a recurring debit occurred after a confirmed cancellation prior to the renewal cutoff.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-white pt-2">3. Refund Timeline</h3>
+                    <p>Approved refunds are processed back to the original payment method via Cashfree within <strong>5–7 business days</strong>, depending on your bank or UPI app.</p>
+                `
+            },
+            cancellation: {
+                title: "Cancellation & UPI AutoPay Mandate Policy",
+                updated: "December 2026",
+                badge: "Subscriptions",
+                content: `
+                    <p>You are in full control of your <strong>PG Pass</strong> recurring subscription and may cancel at any time.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">1. How to Cancel Your Subscription</h3>
+                    <p>To avoid being billed for the next cycle, please cancel at least <strong>24 hours before</strong> your next scheduled renewal date. You can cancel by contacting us via our <a href="#contact" class="text-indigo-400 underline hover:text-indigo-300">Contact Us</a> page with your registered email and mobile number.</p>
+                    <h3 class="text-lg font-bold text-white pt-2">2. Revoking UPI AutoPay Mandate</h3>
+                    <p>If you subscribed using UPI AutoPay, you can also pause or cancel the mandate directly inside your UPI app (PhonePe, Google Pay, Paytm, BHIM, etc.):</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li>Open your UPI app and go to <strong>AutoPay / Mandates / Recurring Payments</strong>.</li>
+                        <li>Select the active <strong>PG Pass / Cashfree</strong> mandate.</li>
+                        <li>Tap <strong>Cancel / Revoke Mandate</strong> and confirm using your UPI PIN.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-white pt-2">3. Effect of Cancellation</h3>
+                    <p>After cancellation, no further recurring charges will be attempted. You will continue to have access to your PG Pass until the end of your current paid billing period.</p>
+                `
+            },
+            contact: {
+                title: "Contact Us",
+                updated: "December 2026",
+                badge: "Support",
+                content: `
+                    <p>Have questions about your <strong>PG Pass</strong> subscription, UPI AutoPay mandate, or venue listings? Reach out to our support team.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-indigo-400 mb-1">Email Support</p>
+                            <p class="text-white font-semibold">support@pgpass.in</p>
+                            <p class="text-xs text-slate-400 mt-1">Response within 24 business hours</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400 mb-1">Phone / WhatsApp</p>
+                            <p class="text-white font-semibold">+91 98765 43210</p>
+                            <p class="text-xs text-slate-400 mt-1">Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mt-4">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-sky-400 mb-1">Operating Cities</p>
+                        <p class="text-slate-300 text-sm">Mumbai &bull; Pune &bull; Bengaluru &bull; Delhi &bull; Kolkata &bull; Hyderabad, India</p>
+                    </div>
+                    <p class="text-xs text-slate-500 pt-2">For faster resolution on billing or refund requests, please include your registered email address, 10-digit mobile number, and Cashfree Subscription/Transaction ID.</p>
+                `
+            }
+        };
 
         /**
          * Local folder structure for GitHub Pages:
@@ -246,8 +469,6 @@
         }
 
         function renderPage() {
-            // Wire top-right Buy Your Pass Now link to PAYMENT_URL
-            document.getElementById("header-buy-link").href = PAYMENT_URL;
             document.getElementById("year").textContent = new Date().getFullYear();
 
             const pillsContainer = document.getElementById("city-pills");
@@ -255,30 +476,41 @@
 
             pillsContainer.innerHTML = "";
             citiesContainer.innerHTML = "";
-
-            // Determine active city from URL hash
+            // Determine active city or policy page from URL hash
             const hash = window.location.hash.replace("#", "").toLowerCase();
             const activeCity = CITIES.find(c => c.id === hash);
+            const activePolicy = POLICY_PAGES[hash];
 
             // Render Quick Navigation Pills
-            const allPill = document.createElement("a");
-            allPill.href = "#top";
-            allPill.className = !activeCity
-                ? "px-4 py-2 rounded-full bg-indigo-600 border border-indigo-500 text-white text-xs sm:text-sm font-semibold transition-all"
-                : "px-4 py-2 rounded-full bg-slate-900 hover:bg-indigo-600/20 border border-slate-700/80 hover:border-indigo-500/60 text-slate-300 hover:text-indigo-300 text-xs sm:text-sm font-medium transition-all";
-            allPill.textContent = "All 6 Cities";
-            pillsContainer.appendChild(allPill);
-
-            CITIES.forEach(city => {
-                const isSelected = activeCity && activeCity.id === city.id;
-                const pill = document.createElement("a");
-                pill.href = `#${city.id}`;
-                pill.className = isSelected
-                    ? "px-4 py-2 rounded-full bg-indigo-600 border border-indigo-500 text-white text-xs sm:text-sm font-semibold transition-all"
-                    : "px-4 py-2 rounded-full bg-slate-900 hover:bg-indigo-600/20 border border-slate-700/80 hover:border-indigo-500/60 text-slate-300 hover:text-indigo-300 text-xs sm:text-sm font-medium transition-all";
-                pill.textContent = city.name;
-                pillsContainer.appendChild(pill);
-            });
+            // VIEW 0: Policy / Support Page
+            if (activePolicy) {
+                const section = document.createElement("section");
+                section.id = hash;
+                section.className = "max-w-4xl mx-auto animate-fade-in";
+                section.innerHTML = `
+                    <div class="mb-6 pb-5 border-b border-slate-800/80">
+                        <a href="#top" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-indigo-400 hover:text-indigo-300 mb-3 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            Back to Home
+                        </a>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${activePolicy.title}</h2>
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+                                ${activePolicy.badge}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1.5">Last updated: ${activePolicy.updated}</p>
+                    </div>
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 shadow-xl">
+                        ${activePolicy.content}
+                    </div>
+                `;
+                citiesContainer.appendChild(section);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
 
             // VIEW 1: Selected City Category (6 Images + 1 Buy Your Pass Now Button)
             if (activeCity) {
@@ -349,19 +581,18 @@
                 cta.innerHTML = `
                     <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Ready to get your ${activeCity.name} PG Pass?</h3>
                     <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl mx-auto">
-                        Book your pass directly using the button below.
+                        Start your recurring PG Pass subscription securely via Cashfree.
                     </p>
                     <div class="mt-6">
-                        <a
-                            href="${PAYMENT_URL}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all">
+                        <button
+                            type="button"
+                            onclick="openSubscriptionModal('${activeCity.name}')"
+                            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-95 transition-all cursor-pointer">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                             </svg>
                             <span>Buy Your Pass Now</span>
-                        </a>
+                        </button>
                     </div>
                 `;
                 section.appendChild(cta);
@@ -441,10 +672,120 @@
         });
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !lightboxModal.classList.contains("hidden")) {
-                closeLightbox();
+            if (e.key === "Escape") {
+                if (!lightboxModal.classList.contains("hidden")) closeLightbox();
+                if (!subscriptionModal.classList.contains("hidden")) closeSubscriptionModal();
             }
         });
+
+        /**
+         * =====================================================================
+         * 3. CASHFREE SUBSCRIPTION MODAL & CHECKOUT LOGIC
+         * =====================================================================
+         */
+        const subscriptionModal = document.getElementById("subscription-modal");
+        const subStatusEl = document.getElementById("sub-status");
+        const subSubmitBtn = document.getElementById("sub-submit-btn");
+        let selectedSubCity = "All 6 Cities";
+
+        function openSubscriptionModal(cityName) {
+            selectedSubCity = cityName || "All 6 Cities";
+            document.getElementById("sub-city-label").textContent = `${selectedSubCity} • Recurring PG Pass Plan`;
+            subStatusEl.classList.add("hidden");
+            subStatusEl.textContent = "";
+            subscriptionModal.classList.remove("hidden");
+            subscriptionModal.classList.add("flex");
+            document.body.classList.add("modal-open");
+        }
+
+        function closeSubscriptionModal() {
+            subscriptionModal.classList.add("hidden");
+            subscriptionModal.classList.remove("flex");
+            document.body.classList.remove("modal-open");
+        }
+
+        subscriptionModal.addEventListener("click", (e) => {
+            if (e.target === subscriptionModal) closeSubscriptionModal();
+        });
+
+        function showSubStatus(message, type = "info") {
+            const styles = {
+                info: "bg-indigo-500/15 border-indigo-500/40 text-indigo-200",
+                success: "bg-emerald-500/15 border-emerald-500/40 text-emerald-200",
+                error: "bg-rose-500/15 border-rose-500/40 text-rose-200"
+            };
+            subStatusEl.className = `rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border ${styles[type] || styles.info}`;
+            subStatusEl.textContent = message;
+            subStatusEl.classList.remove("hidden");
+        }
+
+        async function handleCashfreeSubscription(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("sub-name").value.trim();
+            const email = document.getElementById("sub-email").value.trim();
+            const phone = document.getElementById("sub-phone").value.trim();
+
+            if (!name || !email || !/^[0-9]{10}$/.test(phone)) {
+                showSubStatus("Please enter a valid name, email, and 10-digit mobile number.", "error");
+                return;
+            }
+
+            subSubmitBtn.disabled = true;
+            showSubStatus("Preparing your Cashfree subscription...", "info");
+
+            try {
+                // Option A: If backend API endpoint is configured, create subscription & launch Cashfree SDK
+                if (CASHFREE_CONFIG.backendCreateUrl) {
+                    const response = await fetch(CASHFREE_CONFIG.backendCreateUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            plan_id: CASHFREE_CONFIG.planId,
+                            city: selectedSubCity,
+                            customer: { name, email, phone }
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Could not create subscription session. Please try again.");
+                    }
+
+                    const data = await response.json();
+                    if (!data.subscription_session_id) {
+                        throw new Error("Missing subscription_session_id from backend response.");
+                    }
+
+                    if (typeof Cashfree !== "function") {
+                        throw new Error("Cashfree SDK failed to load. Please refresh and try again.");
+                    }
+
+                    const cashfree = Cashfree({ mode: CASHFREE_CONFIG.mode });
+                    await cashfree.subscriptionsCheckout({
+                        subsSessionId: data.subscription_session_id,
+                        redirectTarget: "_self"
+                    });
+                    return;
+                }
+
+                // Option B: Static GitHub Pages fallback — redirect to Cashfree Hosted Subscription URL
+                showSubStatus("Redirecting to Cashfree Subscription checkout...", "success");
+                const redirectUrl = new URL(CASHFREE_CONFIG.hostedSubscriptionUrl);
+                redirectUrl.searchParams.set("name", name);
+                redirectUrl.searchParams.set("email", email);
+                redirectUrl.searchParams.set("phone", phone);
+                redirectUrl.searchParams.set("city", selectedSubCity);
+
+                setTimeout(() => {
+                    window.open(redirectUrl.toString(), "_blank", "noopener,noreferrer");
+                    subSubmitBtn.disabled = false;
+                }, 400);
+            } catch (err) {
+                console.error("Cashfree Subscription Error:", err);
+                showSubStatus(err.message || "Something went wrong. Please try again.", "error");
+                subSubmitBtn.disabled = false;
+            }
+        }
 
         window.addEventListener("hashchange", renderPage);
         window.addEventListener("DOMContentLoaded", renderPage);
